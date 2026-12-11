@@ -1,0 +1,302 @@
+/*           Färger (CSS-variabler)          */
+:root {
+  --bg: #1a0f14;
+  --surface: #26151d;
+  --text: #f3e3dc;
+  --muted: #d3b8b0;
+  --accent: #f08c82;
+  --line: #f08c8266;
+  --side: max(1.5rem, calc((100% - 70rem) / 2));
+}
+
+/* Ljust tema  */
+:root[data-theme="light"] {
+  --bg: #f7ece8;
+  --surface: #ffffff;
+  --text: #2a1d1a;
+  --muted: #5c4540;
+  --accent: #9b2f47;
+  --line: #2a1d1a4d;
+}
+
+/*             Grund             */
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.0rem;
+  line-height: 1.8;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+img { 
+  max-width: 100%; 
+  height: auto; 
+}
+
+h1, h2, h3 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+a { 
+  color: var(--accent); 
+}
+
+/*           Tillgänglighet           */
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: #1a0f14;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip:focus { 
+  left: 0; 
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/*           Header och meny (Flexbox)         */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--side);
+  background-color: #120a0e;
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  color: #f3e3dc;
+  text-decoration: none;
+}
+header a:hover { color: #f08c82; }
+
+header > a {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header button {
+  font: inherit;
+  background: transparent;
+  color: #f08c82;
+  border: 1px solid #f08c82;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+/*    Menyknappen     */
+#menuBtn { 
+  display: none; 
+}
+
+/*         Sektioner         */
+section {
+  align-content: center;
+  padding: 4rem var(--side);
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--accent);
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 1rem;
+}
+
+/*       Hero med bannerbilden         */
+#hero {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: none;
+  background-image:
+    linear-gradient(#1a0f1459, #1a0f148c), url("top.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #f3e3dc;
+}
+/*       Om mig och Kompetenser:CSS Grid       */
+#om, #kompetenser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+/*    Rubriken sträcker sig över hela raden    */
+#om > h2,
+#kompetenser > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+article {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+}
+
+article h3 { 
+  font-size: 1.6rem; 
+}
+article p, article ul {
+  margin: 0 0 0.75rem;
+}
+article ul {
+  padding-left: 1.2rem;
+}
+
+/*         Projekt         */
+#projekt article {
+  max-width: 40rem;
+}
+
+/*       Kontakt: rosa sektion           */
+#kontakt {
+  background-color: #f08c82;
+  color: #1a0f14;
+  border-top: none;
+}
+#kontakt h2 { color: #1a0f14; }
+#kontakt h2::after { background: #1a0f14; }
+#kontakt a { color: #1a0f14; }
+#kontakt :focus-visible { outline-color: #1a0f14; }
+
+form { max-width: 34rem; }
+
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+label { font-weight: 700; }
+
+input, textarea {
+  font: inherit;
+  padding: 0.7rem;
+  background-color: #fff3ee;
+  color: #1a0f14;
+  border: 2px solid #1a0f14;
+}
+
+form button {
+  font: inherit;
+  font-weight: 700;
+  background-color: #1a0f14;
+  color: #f3e3dc;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  cursor: pointer;
+}
+form button:hover { background-color: #3a2230; }
+
+/* Felmeddelanden som JavaScript fyller i senare */
+form p[role="alert"] {
+  margin: 0;
+  min-height: 1.2em;
+  color: #5a0f1f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#formStatus { font-weight: 700; }
+
+/*       Footer      */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem var(--side);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer p {
+  margin: 0;
+}
+footer a {
+  color: var(--text);
+}
+
+/*       Mobil och surfplatta        */
+@media (min-width: 48rem) {
+  h2 {
+    font-size: 3rem;
+  }
+  #hero h1 {
+    font-size: 5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  /* Mer luft på sidorna så att innehållet inte blir för brett */
+  header,
+  section,
+  footer {
+    padding-left: 12%;
+    padding-right: 12%;
+  }
+}
+
+/*           Mobil och surfplatta          */
+@media (max-width: 48rem) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav ul {
+    gap: 1rem;
+  }
+  section {
+    padding: 3rem 1.5rem;
+  }
+    .js #menuBtn {
+    display: inline-block;
+  }
+  .js #nav {
+    display: none;
+  }
+  .js #nav.open {
+    display: block;
+  }
+}

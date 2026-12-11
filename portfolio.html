@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sv">  
+    <!-- Head med inställningar, typsnitt o CSS-->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Aya Alhajjar - Portfolio</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Yellowtail&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="my.css">
+    </head>
+
+        <!-- Allt som ska vissas i sidan -->
+    <body>
+        <a class="skip" href="#main">Hoppa till innehållet</a>
+       
+        <!-- Logga, meny och temaknapp -->
+        <header>
+            <a href="#hero">Aya Alhajjar</a>
+            <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Meny</button>
+            
+            <!-- Nav: Länkar till sidans olika delar -->
+            <nav id="nav" aria-label="Huvudmeny">
+                <ul>
+                    <li><a href="#om">Om mig</a></li>
+                    <li><a href="#kompetenser">Kompetenser</a></li>
+                    <li><a href="#projekt">Projekt</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+
+        <!-- Temaknapp: Bytter teman med JavaScript-->    
+        <button id="themeBtn" type="button">Ljust tema</button>
+        </header>
+
+        <main id="main">
+        
+        <!-- Hero: startsidan med huvudrubrik -->
+        <section id="hero">
+            <h1>Ayas portfolio</h1>
+            <p>Välkommen till min portfolio, där jag visar mina kunskaper inom HTML, CSS och JavaScript.</p>
+        </section>
+
+        <section id="om">
+            <h2>Om mig</h2>
+            
+            <!-- articlar: delar upp innehåll -->
+            <article>
+                <h3>Studier</h3>
+                <ul>
+                    <li>Jag har studerat naturvetenskap.</li>
+                    <li>Jag har läst ekonomiämnen som intresse.</li>
+                    <li>Jag vill arbeta med utveckling av operativsystem (OS).</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Nyfikenhet</h3>
+                <ul>
+                    <li>Tycker om att upptäcka nya saker och utforska olika områden.</li>
+                    <li>Lära mig om sådant som intresserar mig.</li>
+                    <li>Vill utveckla mina kunskaper och erfarenheter.</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Kreativitet</h3>
+                <ul>
+                    <li>Jag gillar att testa olika sätt att skapa och lösa problem.</li>
+                    <li>Jag gillar att skapa saker på mitt eget sätt.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="kompetenser">
+            <h2>Kompetenser</h2>
+            <article>
+
+                <h3>Vilja att lära</h3>
+                <p>Jag gillar att lära mig nya saker inom många områden, som samhälle, historia och biologi. Samma nyfikenhet driver mig till IT.</p>
+            </article>
+            
+            <article>
+                <h3>Problemlösning</h3>
+                <p>När något inte fungerar prövar jag mig fram tills jag hittar en lösning.</p>
+            </article>
+
+            <article>
+                <h3>Baka</h3>
+                <p>Jag gillar att baka. Det kräver noggrannhet och tålamod, och jag provar gärna egna varianter på recept.</p>
+            </article>
+            </section>
+
+            <section id="projekt">
+                <h2>Projekt</h2>
+
+                <article>
+                <h3>Min portfolio</h3>
+                    <p>Det här är mitt första webbprojekt. Jag byggde webbplatsen med HTML, CSS och JavaScript och lärde mig struktur, design och tillgänglighet.</p>
+                    <p>Tekniker: HTML, CSS, JavaScript, Git och GitHub.</p>
+
+                    <!-- GITHUB: länken-->
+                    <a href="https://github.com/ayloul-812/potfolio-aya.git">Se koden på GitHub</a>
+                </article>
+        </section>
+
+        <section id="kontakt">
+            <h2>Kontakt</h2>
+            <p><a href="mailto:aya.alhajjar.syne26lin@edu.tucsweden.se">aya.alhajjar.syne26lin@edu.tucsweden.se</a></p>
+            <p>Du hittar min kod på <a href="https://github.com/ayloul-812/potfolio-aya.git">GitHub</a></p>
+
+             <!-- FORMULÄR: Användaren fyller i sina uppgifter -->
+            <!-- novalidate: JavaScript kontrollerar fälten -->
+            <form id="contactForm" novalidate>
+                <div>
+                    <label for="name">Namn</label>
+                    <input id="name" type="text" autocomplete="name" required>
+                    <p id="nameError" role="alert"></p>
+                </div>
+                <div>
+                    <label for="email">E-post</label>
+                    <input id="email" type="email" autocomplete="email" required>
+                    <p id="emailError" role="alert"></p>
+                </div>
+                <div>
+                    <label for="msg">Meddelande</label>
+                    <textarea id="msg" rows="4" required></textarea>
+                    <p id="msgError" role="alert"></p>
+                </div>
+                <button type="submit">Skicka</button>
+                <p id="formStatus" role="status"></p>
+            </form>
+        </section>
+
+        </main>
+
+        
+        <footer>
+            <p>© 2026 Aya Alhajjar</p>
+            <nav aria-label="Länkar i sidfoten">
+                <ul>
+                    <li><a href="mailto:aya.alhajjar.syne26lin@edu.tucsweden.se">E-post</a></li>
+                    <li><a href="https://github.com/ayloul-812">GitHub</a></li>
+                    <li><a href="#hero">Tillbaka till toppen</a></li>
+
+                </ul>
+            </nav>
+            <p>Byggd med HTML, CSS och JavaScript.</p>
+        </footer>
+        <script src="one.js"></script>
+    </body>
+</html>
